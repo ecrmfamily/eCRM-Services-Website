@@ -1,69 +1,102 @@
-import Image from "next/image";
+import { Hero } from "@/components/home/Hero";
+import { BlogPreview } from "@/components/home/BlogPreview";
+import { Testimonials } from "@/components/home/Testimonials";
+import { Container } from "@/components/ui/Container";
+import { CtaSection } from "@/components/ui/CtaSection";
+import { iconMap } from "@/components/ui/icons";
+import { ComingSoonCard, ProductCard } from "@/components/ui/ProductCard";
+import { Reveal } from "@/components/ui/Reveal";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { StatsCounter } from "@/components/ui/StatsCounter";
+import { site } from "@/config/site";
+import { homeSections } from "@/data/home";
+import { products } from "@/data/products";
+import { reasons } from "@/data/reasons";
+import { services } from "@/data/services";
+import { testimonials } from "@/data/testimonials";
+import { getAllPosts } from "@/lib/blog";
 
-export default function Home() {
+export default function HomePage() {
+  const posts = getAllPosts().slice(0, 3);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+    <>
+      <Hero />
+      <StatsCounter stats={site.stats} />
+      <section id="services" className="scroll-mt-24 py-20 sm:py-28">
+        <Container>
+          <Reveal>
+            <SectionHeading
+              eyebrow={homeSections.services.eyebrow}
+              title={homeSections.services.title}
+              description={homeSections.services.description}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          </Reveal>
+          <ol className="stagger mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {services.map((service) => {
+              const Icon = iconMap[service.icon];
+              return (
+                <li key={service.title} className="group lift-card rounded-2xl border border-black/5 bg-gradient-to-b from-white to-primary/5 p-6">
+                  <div className="flex items-center justify-between">
+                    <span className="icon-pop flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-ink to-[#2a2a2a] text-white">
+                      <Icon aria-hidden="true" className="h-5 w-5" />
+                    </span>
+                    <span className="text-sm font-semibold text-primary-strong">{service.step}</span>
+                  </div>
+                  <h3 className="mt-5 text-lg font-semibold text-ink">{service.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{service.description}</p>
+                </li>
+              );
+            })}
+          </ol>
+        </Container>
+      </section>
+      <section className="py-20 sm:py-28">
+        <Container>
+          <Reveal>
+            <SectionHeading
+              eyebrow={homeSections.products.eyebrow}
+              title={homeSections.products.title}
+              description={homeSections.products.description}
+            />
+          </Reveal>
+          <div className="stagger mt-12 grid gap-6 lg:grid-cols-3">
+            {products.map((product) => (
+              <ProductCard key={product.slug} product={product} />
+            ))}
+            <ComingSoonCard />
+          </div>
+        </Container>
+      </section>
+      <section className="relative overflow-hidden bg-gradient-to-b from-surface via-white to-surface py-20 sm:py-28">
+        <div className="orb orb-b top-10 right-0 h-48 w-48 bg-primary/20" />
+        <Container className="relative">
+          <Reveal>
+            <SectionHeading
+              eyebrow={homeSections.reasons.eyebrow}
+              title={homeSections.reasons.title}
+              description={homeSections.reasons.description}
+            />
+          </Reveal>
+          <div className="stagger mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {reasons.map((reason) => {
+              const Icon = iconMap[reason.icon];
+              return (
+                <article key={reason.title} className="group lift-card rounded-2xl border border-transparent bg-gradient-to-br from-white to-[#eef8fd] p-6 shadow-soft">
+                  <div className="icon-pop flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary/25 to-primary/5 text-primary-strong">
+                    <Icon aria-hidden="true" className="h-6 w-6" />
+                  </div>
+                  <h3 className="mt-5 text-lg font-semibold text-ink">{reason.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{reason.summary}</p>
+                </article>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+      <Testimonials items={testimonials} />
+      <CtaSection />
+      <BlogPreview posts={posts} />
+    </>
   );
 }
