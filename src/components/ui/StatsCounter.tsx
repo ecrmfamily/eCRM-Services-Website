@@ -1,9 +1,16 @@
 "use client";
 
+import { CalendarRange, Smile, Users, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { Container } from "@/components/ui/Container";
 import type { Stat } from "@/config/site";
+
+const statIcons: Record<string, LucideIcon> = {
+  years: CalendarRange,
+  clients: Smile,
+  users: Users,
+};
 
 function useCount(target: number, play: boolean) {
   const [value, setValue] = useState(0);
@@ -36,9 +43,15 @@ function useCount(target: number, play: boolean) {
 
 function StatItem({ stat, play }: { stat: Stat; play: boolean }) {
   const value = useCount(stat.value, play);
+  const Icon = statIcons[stat.id];
 
   return (
     <div className="rounded-2xl bg-white/80 p-6 text-center shadow-soft ring-1 ring-white backdrop-blur sm:text-left">
+      {Icon ? (
+        <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary/25 to-primary/5 text-primary-strong sm:mx-0">
+          <Icon aria-hidden="true" className="h-5 w-5" />
+        </div>
+      ) : null}
       <p className="bg-gradient-to-r from-ink to-primary-strong bg-clip-text text-4xl font-semibold tracking-tight text-transparent tabular-nums">
         {value.toLocaleString("en-US")}
         {stat.suffix}

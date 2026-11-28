@@ -1,8 +1,30 @@
+import {
+  Eye,
+  Handshake,
+  MessageSquareText,
+  PenTool,
+  ShieldCheck,
+  Target,
+  type LucideIcon,
+} from "lucide-react";
+
 import { Container } from "@/components/ui/Container";
 import { CtaSection } from "@/components/ui/CtaSection";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { aboutPage } from "@/data/about";
 import { pageMetadata } from "@/lib/seo";
+
+const statementIcons: Record<string, LucideIcon> = {
+  Mission: Target,
+  Vision: Eye,
+};
+
+const valueIcons: Record<string, LucideIcon> = {
+  Clarity: MessageSquareText,
+  Reliability: ShieldCheck,
+  Partnership: Handshake,
+  Craft: PenTool,
+};
 
 export const metadata = pageMetadata({
   title: "About",
@@ -42,12 +64,20 @@ export default function AboutPage() {
       </section>
       <section className="bg-surface py-16 sm:py-20">
         <Container className="grid gap-6 md:grid-cols-2">
-          {[aboutPage.mission, aboutPage.vision].map((item) => (
-            <article key={item.title} className="rounded-2xl bg-white p-8 shadow-soft">
-              <h2 className="text-2xl font-semibold text-ink">{item.title}</h2>
-              <p className="mt-3 leading-relaxed text-muted">{item.text}</p>
-            </article>
-          ))}
+          {[aboutPage.mission, aboutPage.vision].map((item) => {
+            const Icon = statementIcons[item.title];
+            return (
+              <article key={item.title} className="rounded-2xl bg-white p-8 shadow-soft">
+                {Icon ? (
+                  <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary/25 to-primary/5 text-primary-strong">
+                    <Icon aria-hidden="true" className="h-5 w-5" />
+                  </div>
+                ) : null}
+                <h2 className="text-2xl font-semibold text-ink">{item.title}</h2>
+                <p className="mt-3 leading-relaxed text-muted">{item.text}</p>
+              </article>
+            );
+          })}
         </Container>
       </section>
       <section className="py-16 sm:py-20">
@@ -56,12 +86,20 @@ export default function AboutPage() {
             {aboutPage.valuesTitle}
           </h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
-            {aboutPage.values.map((value) => (
-              <article key={value.title} className="group lift-card rounded-2xl border border-black/5 bg-gradient-to-br from-white to-primary/5 p-6">
-                <h3 className="text-lg font-semibold text-ink">{value.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{value.description}</p>
-              </article>
-            ))}
+            {aboutPage.values.map((value) => {
+              const Icon = valueIcons[value.title];
+              return (
+                <article key={value.title} className="group lift-card rounded-2xl border border-black/5 bg-gradient-to-br from-white to-primary/5 p-6">
+                  {Icon ? (
+                    <div className="icon-pop mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary/25 to-primary/5 text-primary-strong">
+                      <Icon aria-hidden="true" className="h-5 w-5" />
+                    </div>
+                  ) : null}
+                  <h3 className="text-lg font-semibold text-ink">{value.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{value.description}</p>
+                </article>
+              );
+            })}
           </div>
         </Container>
       </section>
