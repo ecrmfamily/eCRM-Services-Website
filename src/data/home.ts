@@ -23,10 +23,4 @@ export const homeSections = {
     description:
       "These are sample stories so the layout is ready. Replace them with approved quotes before launch.",
   },
-  blog: {
-    eyebrow: "Latest news",
-    title: "Notes on building and running software",
-    description:
-      "Short writing from the eCRM Services team on choosing, building, and looking after the systems a business depends on.",
-  },
 };

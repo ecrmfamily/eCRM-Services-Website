@@ -12,7 +12,6 @@ The tagline is “Software for the way your business works.”
 - Plus Jakarta Sans via `next/font`
 - Framer Motion, lucide-react
 - React Hook Form and Zod
-- Blog posts as MDX files, rendered with `next-mdx-remote`
 - Email via Resend, or Nodemailer SMTP if Resend is not configured
 
 ## Setup
@@ -63,7 +62,6 @@ Nothing customer-facing is hardcoded in the layout components. Change copy in th
 | About, timeline, team | `src/data/about.ts` |
 | Demo page points | `src/data/demo.ts` |
 | Privacy policy and terms | `src/data/legal.ts` |
-| Blog posts | `content/blog/*.mdx` |
 | Home section headings | `src/data/home.ts` |
 
 Search the repo for `TODO: confirm` before launch. Those comments mark phone, email, address, map, stats, pricing, timeline, team names, testimonials, social URLs, and the legal pages.
@@ -82,25 +80,6 @@ The header and footer load `public/logo.png` beside the “eCRM Services” word
 4. Fill `highlights`, `features`, `benefits`, `screenshots`, and `faqs`.
 
 The product listing, detail page, footer, sitemap, and the contact/demo product dropdown all read that array. The “More coming soon” card is `comingSoon` in the same file.
-
-## Add a blog post
-
-Create `content/blog/your-slug.mdx`:
-
-```mdx
----
-title: "Post title"
-description: "One or two sentences for the card and the meta description."
-date: "2026-11-19"
-author: "eCRM Services"
-tags:
-  - CRM
----
-
-Write the article in Markdown. MDX is supported if you need it.
-```
-
-Keep `date` quoted so it stays a string. The post shows up on `/blog`, the home preview (latest three), and the sitemap.
 
 ## Scripts
 
@@ -137,7 +116,6 @@ src/app                routes, layout, SEO files, API
 src/components         Navbar, Footer, forms, page sections
 src/config/site.ts     company-wide facts
 src/data               products, pricing, testimonials, legal copy
-src/lib                validation, email, blog loader, metadata helper
-content/blog           MDX posts
+src/lib                validation, email, metadata helper
 public/logo.png        logo placeholder
 ```

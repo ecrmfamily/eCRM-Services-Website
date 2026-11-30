@@ -1,5 +1,4 @@
 import { Hero } from "@/components/home/Hero";
-import { BlogPreview } from "@/components/home/BlogPreview";
 import { Testimonials } from "@/components/home/Testimonials";
 import { Container } from "@/components/ui/Container";
 import { CtaSection } from "@/components/ui/CtaSection";
@@ -14,11 +13,8 @@ import { products } from "@/data/products";
 import { reasons } from "@/data/reasons";
 import { services } from "@/data/services";
 import { testimonials } from "@/data/testimonials";
-import { getAllPosts } from "@/lib/blog";
 
 export default function HomePage() {
-  const posts = getAllPosts().slice(0, 3);
-
   return (
     <>
       <Hero />
@@ -96,7 +92,6 @@ export default function HomePage() {
       </section>
       <Testimonials items={testimonials} />
       <CtaSection />
-      <BlogPreview posts={posts} />
     </>
   );
 }

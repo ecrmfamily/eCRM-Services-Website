@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @config "../../tailwind.config.ts";
-@plugin "@tailwindcss/typography";
 
 :root {
   --background: #ffffff;
@@ -247,6 +246,10 @@ summary {
   .orb-b,
   .stagger > * {
     animation: none;
+  }
+
+  .hero-video {
+    display: none;
   }
 
   .lift-card,

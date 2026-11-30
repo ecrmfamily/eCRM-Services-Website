@@ -99,9 +99,6 @@ export const site = {
     monthly: "Monthly",
     yearly: "Yearly",
     mostPopular: "Most popular",
-    readArticle: "Read article",
-    backToBlog: "Back to the blog",
-    viewAllPosts: "View all posts",
   },
 };
 
